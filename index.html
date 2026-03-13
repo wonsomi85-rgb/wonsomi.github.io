@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>디지털 강사 원소미 | AI & 영상편집 전문가</title>
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary-gold: #D4AF37; 
+            --accent-yellow: #FACC15;
+            --bg-light: #F8FAFC;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --card-bg: #FFFFFF;
+            --border-color: #E2E8F0;
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Pretendard Variable", sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        header {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f1f5f9 0%, #fff 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 40px;
+            width: 100%;
+        }
+
+        .hero-content {
+            z-index: 10;
+        }
+
+        .hero-image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .profile-frame {
+            width: clamp(280px, 30vw, 400px);
+            height: clamp(280px, 30vw, 400px);
+            border-radius: 50%;
+            border: 8px solid white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            background: #eee; 
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-decoration {
+            position: absolute;
+            width: 110%;
+            height: 110%;
+            border-radius: 50%;
+            border: 2px dashed var(--accent-yellow);
+            opacity: 0.5;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-gold);
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+            word-break: keep-all;
+        }
+
+        header h1 span {
+            color: var(--primary-gold);
+        }
+
+        /* 강조 텍스트 애니메이션 효과 */
+        .highlight-under {
+            position: relative;
+            display: inline-block;
+            cursor: default;
+            color: var(--text-main);
+        }
+
+        .highlight-under::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 8px;
+            bottom: 4px;
+            left: 0;
+            background-color: var(--accent-yellow);
+            z-index: -1;
+            transition: width 0.3s ease-in-out;
+            border-radius: 4px;
+            opacity: 0.8;
+        }
+
+        .highlight-under:hover::after {
+            width: 100%;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            word-break: keep-all;
+        }
+
+        .cta-group {
+            display: flex; gap: 16px;
+        }
+
+        .cta-button {
+            background: var(--text-main);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta-button:hover {
+            background: var(--primary-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Bento Grid */
+        .bento-section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: minmax(min-content, auto);
+            gap: 24px;
+        }
+
+        .bento-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 32px;
+            padding: 40px;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .bento-card:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+            border-color: var(--primary-gold);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-light);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: var(--primary-gold);
+            flex-shrink: 0;
+        }
+
+        .col-8 { grid-column: span 8; }
+        .col-4 { grid-column: span 4; }
+        .col-6 { grid-column: span 6; }
+
+        .bento-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .stat-group {
+            display: flex;
+            gap: 40px;
+            margin-top: auto;
+            padding-top: 24px;
+        }
+
+        .stat-item .value {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 800;
+            color: var(--text-main);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-item .label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .skill-item {
+            padding: 8px 16px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .portfolio-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto;
+            padding-top: 20px;
+        }
+
+        .portfolio-item {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 18px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .portfolio-item:hover {
+            background: #fff;
+            border-color: var(--primary-gold);
+            color: var(--primary-gold);
+            transform: translateX(5px);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 120px 0;
+            background: #fff;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .contact-method {
+            margin-top: 40px;
+        }
+
+        .method-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .method-item i {
+            color: var(--primary-gold);
+        }
+
+        .form-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-light);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-gold);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: var(--text-main);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            padding: 60px 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .col-8, .col-4 { grid-column: span 6; }
+            .col-6 { grid-column: span 6; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-layout { grid-template-columns: 1fr; text-align: center; }
+            .hero-image-container { order: -1; margin-bottom: 20px; }
+            .cta-group { justify-content: center; flex-wrap: wrap; }
+            .bento-grid { grid-template-columns: 1fr; }
+            .col-8, .col-4, .col-6 { grid-column: span 1; }
+            .contact-container { grid-template-columns: 1fr; gap: 40px; }
+            .form-group { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            header { padding: 40px 0; }
+            .section-header h2 { font-size: 1.8rem; }
+            .bento-card { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="hero-layout">
+                <div class="hero-content">
+                    <span class="hero-badge">AI & Video Expert | News Reporter</span>
+                    <h1>복잡한 AI 기술을 일상의<br><span>즐거운 도구</span>로 만드는,<br><span class="highlight-under">디지털 강사 원소미</span>입니다.</h1>
+                    <p>현직 리포터의 생생한 전달력과 하이텐션 에너지로<br>어렵게만 느껴지던 디지털 세상을 쉽고 재미있게 열어드립니다.</p>
+                    <div class="cta-group">
+                        <a href="#contact" class="cta-button">프로젝트 의뢰하기 <i data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="hero-image-container">
+                    <div class="image-decoration"></div>
+                    <div class="profile-frame">
+                        <img src="증명2.png" alt="디지털 강사 원소미 프로필 사진" onerror="this.src='https://via.placeholder.com/400?text=Somi+Won'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="bento-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Professional Profile</h2>
+                    <p>전문성과 신뢰를 바탕으로 한 원소미 강사의 이력입니다.</p>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- About Me -->
+                    <div class="bento-card col-8">
+                        <div>
+                            <div class="card-icon"><i data-lucide="zap"></i></div>
+                            <h3>어려운 기술을 쉬운 언어로</h3>
+                            <p>깊이와 트렌드를 놓치지 않는 감각과 정확한 전달력으로 딱딱한 이론이 아닌 '당장 실행 가능한 실무 중심의 강의'를 지향합니다.</p>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-item">
+                                <span class="value">520+</span>
+                                <span class="label">진행된 특강</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="value">98%</span>
+                                <span class="label">강의 만족도</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 강의 솔루션 -->
+                    <div class="bento-card col-4">
+                        <div>
+                            <div class="card-icon"><i data-lucide="layout"></i></div>
+                            <h3>강의 솔루션</h3>
+                            <div class="skill-list">
+                                <span class="skill-item">AI 에이전트</span>
+                                <span class="skill-item">웹페이지 제작</span>
+                                <span class="skill-item">AI 숏폼 마스터</span>
+                                <span class="skill-item">CapCut 영상편집</span>
+                                <span class="skill-item">ChatGPT 업무자동화</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Career Stat (KBS 리포터) -->
+                    <div class="bento-card col-6" style="background: var(--text-main); color: white;">
+                        <div>
+                            <div class="card-icon" style="background: rgba(255,255,255,0.1); color: var(--primary-gold);">
+                                <i data-lucide="mic"></i>
+                            </div>
+                            <h3>KBS제주 7시 뉴스 리포터</h3>
+                            <p style="opacity: 0.8;">현장감 넘치는 리포팅과 정확한 정보 전달의 프로페셔널. 방송 현장의 노하우를 강의실로 가져옵니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio -->
+                    <div class="bento-card col-6">
+                        <div>
+                            <div class="card-icon"><i data-lucide="external-link"></i></div>
+                            <h3>주요 뉴스 리포트</h3>
+                            <div class="portfolio-links">
+                                <a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8281991" target="_blank" class="portfolio-item">
+                                    <i data-lucide="play-circle"></i> 누구나 함께 ‘찾아가는 디지털배움터’
+                                </a>
+                                <a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8477665" target="_blank" class="portfolio-item">
+                                    <i data-lucide="play-circle"></i> “보호도 입양도”…제주도 제2동물보호센터 문 열어
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <div class="container contact-container">
+                <div class="contact-info">
+                    <h2>Let's Talk</h2>
+                    <p>새로운 교육 문의나 지역 소식 취재 요청을 남겨주시면 정성을 다해 답변해 드리겠습니다.</p>
+                    
+                    <div class="contact-method">
+                        <div class="method-item">
+                            <i data-lucide="mail"></i> wonsomi85@gmail.com
+                        </div>
+                        <div class="method-item">
+                            <i data-lucide="instagram"></i> @hello.everybam
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <!-- Formspree Endpoint -->
+                    <form action="https://formspree.io/f/mqeybnea" method="POST">
+                        <div class="form-group">
+                            <input type="text" name="name" class="form-control" placeholder="성함 / 소속" required>
+                            <input type="email" name="email" class="form-control" placeholder="이메일" required>
+                        </div>
+                        <!-- 연락처 필드 추가 -->
+                        <div class="form-group">
+                            <input type="tel" name="phone" class="form-control full-width" placeholder="연락처 (예: 010-0000-0000)" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="subject" class="form-control full-width" placeholder="문의 주제 (교육/취재 등)" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" class="form-control full-width" rows="6" placeholder="문의 상세 내용을 입력해 주세요." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">메세지 보내기</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 원소미. All rights reserved. | AI & Media Professional Educator.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Reveal animations on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.bento-card').forEach(card => {
+            card.style.opacity = "0";
+            card.style.transform = "translateY(20px)";
+            card.style.transition = "all 0.6s cubic-bezier(0.23, 1, 0.32, 1)";
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
